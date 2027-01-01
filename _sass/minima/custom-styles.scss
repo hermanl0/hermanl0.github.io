@@ -5,8 +5,11 @@
 
 /* ------------------------------------------------------------- palette -- */
 
+// Dark is the default. The header toggle sets data-theme="light" on <html>,
+// which is the only thing that selects the light palette.
+
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   --minima-background-color:      #fcfcfc;
   --minima-text-color:            #22262b;
@@ -38,36 +41,37 @@
   --rule:   #e4e6e9;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --minima-background-color:      #101215;
-    --minima-text-color:            #c3cad2;
-    --minima-heading-color:         #e7ebef;
-    --minima-site-title-color:      #e7ebef;
+:root:not([data-theme="light"]) {
+  color-scheme: dark;
 
-    --minima-brand-color:           #838e9a;
-    --minima-brand-color-light:     #262b31;
-    --minima-brand-color-dimmed:    #9aa4ae;
-    --minima-brand-color-dark:      #c3cad2;
+  --minima-background-color:      #101215;
+  --minima-text-color:            #c3cad2;
+  --minima-heading-color:         #e7ebef;
+  --minima-site-title-color:      #e7ebef;
 
-    --minima-link-base-color:       #6cb6d9;
-    --minima-link-visited-color:    #6cb6d9;
-    --minima-link-hover-color:      #6cb6d9;
+  --minima-brand-color:           #838e9a;
+  --minima-brand-color-light:     #262b31;
+  --minima-brand-color-dimmed:    #9aa4ae;
+  --minima-brand-color-dark:      #c3cad2;
 
-    --minima-code-background-color: #171a1f;
-    --minima-border-color-01:       #262b31;
-    --minima-border-color-02:       #1d2126;
-    --minima-border-color-03:       #39414a;
+  --minima-link-base-color:       #6cb6d9;
+  --minima-link-visited-color:    #6cb6d9;
+  --minima-link-hover-color:      #6cb6d9;
 
-    --minima-table-text-color:      #c3cad2;
-    --minima-table-zebra-color:     #14171b;
-    --minima-table-header-bg-color: #171a1f;
-    --minima-table-header-border:   #262b31;
+  --minima-code-background-color: #171a1f;
+  --minima-border-color-01:       #262b31;
+  --minima-border-color-02:       #1d2126;
+  --minima-border-color-03:       #39414a;
 
-    --accent: #6cb6d9;
-    --muted:  #838e9a;
-    --rule:   #262b31;
-  }
+  --minima-table-text-color:      #c3cad2;
+  --minima-table-zebra-color:     #14171b;
+  --minima-table-header-bg-color: #171a1f;
+  --minima-table-header-border:   #262b31;
+  --minima-table-border-color:    #262b31;
+
+  --accent: #6cb6d9;
+  --muted:  #838e9a;
+  --rule:   #262b31;
 }
 
 /* --------------------------------------------------------- typography -- */
@@ -99,6 +103,13 @@ time, .post-meta, table td, table th {
   border-bottom: 1px solid var(--rule);
   min-height: auto;
   padding: 1.6rem 0 1.4rem;
+
+  > .wrapper {
+    display: flex;
+    align-items: center;
+
+    &::after { display: none; }
+  }
 }
 
 .site-title {
@@ -106,7 +117,7 @@ time, .post-meta, table td, table th {
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.4;
-  margin: 0;
+  margin: 0 auto 0 0;
   float: none;
 
   &, &:visited { color: var(--minima-site-title-color); }
@@ -122,6 +133,38 @@ time, .post-meta, table td, table th {
 
     &:hover { color: var(--accent); text-decoration: none; }
   }
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: -0.5rem -0.6rem -0.5rem 0.6rem;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+
+  &[hidden] { display: none; }
+  &:hover { color: var(--accent); }
+  &:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+  // Show the theme the button switches to.
+  .icon-moon { display: none; }
+}
+
+[data-theme="light"] .theme-toggle {
+  .icon-sun  { display: none; }
+  .icon-moon { display: block; }
+}
+
+// Leave room for minima's absolutely positioned menu button, if there is one.
+@media screen and (max-width: 640px) {
+  .site-nav ~ .theme-toggle { margin-right: 2.2rem; }
 }
 
 .page-content { padding: 3rem 0 4rem; }
@@ -260,7 +303,7 @@ blockquote {
 }
 
 // Screenshots and photos are usually authored for a light background.
-@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
   .post-content img { filter: brightness(0.9) contrast(1.05); }
 }
 
@@ -370,6 +413,15 @@ hr {
   }
 }
 
+/* ------------------------------------------------ syntax highlighting -- */
+
+// Minima colours these by the OS setting, which may not match the chosen theme.
+.highlight {
+  .n, .ni, .w { color: inherit; }
+  .gh, .gu, .gl, .lineno { color: var(--muted); }
+  .hll { background-color: var(--minima-border-color-02); }
+}
+
 /* -------------------------------------------- syntax highlighting (lm) -- */
 
 .highlight {
@@ -391,7 +443,7 @@ hr {
 
 /* -------------------------------------------- syntax highlighting (dm) -- */
 
-@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
   .highlight {
     .c, .c1, .cm, .cp, .cs, .cd { color: #6f7a85; font-style: normal; }
     .k, .kc, .kd, .kn, .kp, .kr, .kv { color: #d98bbf; }
