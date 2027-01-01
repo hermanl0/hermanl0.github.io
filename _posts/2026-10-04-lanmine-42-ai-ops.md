@@ -6,9 +6,11 @@ author: hermanl0
 categories: blog
 ---
 
-<img src="/img/lm42-hall-1.jpg" alt="The Lanmine 42 hall at night, lit by green and red LED strips" width="1000">
+<img src="/img/lm42-stage.jpg" alt="The Lanmine 42 stage, with The Meaning of LAN panda artwork on the big screen" width="1000">
 
 Lanmine 42 ran from 1 to 4 October 2026 in Hvalerhallen. At [Lanmine 41]({% post_url 2026-02-26-lanmine-41-10g-party %}) the lesson was to keep the network simple. This time I kept that idea and tested something new on top of it: using AI agents to help plan and operate the network.
+
+<img src="/img/lm42-hall-1.jpg" alt="The Lanmine 42 hall at night, lit by green and red LED strips" width="1000">
 
 ---
 
@@ -17,6 +19,8 @@ Lanmine 42 ran from 1 to 4 October 2026 in Hvalerhallen. At [Lanmine 41]({% post
 <img src="/img/lm42-gear.jpg" alt="A stack of Cisco switches, a flight case and optics before the event" width="1000">
 
 The agents ran in `tmux` on a management host, and I used them from a terminal app on my phone. I could type a short question from anywhere in the hall, or from bed, and get an answer based on the live network.
+
+<img src="/img/lm42-tech-desk.jpg" alt="The tech desk, with a monitor and network equipment on a flight case" width="1000">
 
 | Tool | Used for |
 |------|----------|
@@ -70,3 +74,5 @@ The one open port it found belonged to a Raspberry Pi. I asked it to `curl` the 
 By Friday evening, `dhcp check` was a complete prompt. The answer was 221 leases, up from 212, with 23 addresses left. That is 91% of the pool.
 
 My next prompt was going to be "oh no".
+
+<img src="/img/lm42-hall-3.jpg" alt="The hall during Lanmine 42, seen from the floor" width="1000">
