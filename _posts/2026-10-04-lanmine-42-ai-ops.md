@@ -33,7 +33,7 @@ The team's public notes are at [github.com/Lanmine/lanmine_tech](https://github.
 
 Out-of-band management was on the list of future plans after Lanmine 41. This time it was in place, and doubled: an Opengear and a Cisco ISR with 4G/LTE. That meant two ways in to the equipment that did not depend on the event network itself.
 
-The case also holds a Linux management machine with access to the LAN networks.
+The case also holds the Linux management machine the agents ran on, which has access to the LAN networks. With out-of-band access to the case, I could still reach the agents if the event network went down.
 
 ---
 
