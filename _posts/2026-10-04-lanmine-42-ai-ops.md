@@ -73,7 +73,7 @@ The case also holds the Linux management machine the agents ran on, which has ac
 
 <img src="/img/lm42-hall-2.jpg" alt="Participants at their desks during Lanmine 42" width="1000">
 
-### "ive been sleeping"
+### Simple daily log check
 
 <img src="/img/lm42-log-check.png" alt="Claude Code summarising overnight problems on the gateway, core and edge switches" width="400">
 
