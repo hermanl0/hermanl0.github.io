@@ -4,6 +4,7 @@ title: "Kubernetes Test 01: Simple Deployment & Configuration Walkthrough"
 date: 2025-12-04
 author: hermanl0
 categories: blog
+image: /img/thumbs/kubernetes-test-01.jpg
 ---
 
 ![Kubernetes Hello World Demo](/img/k8s-hello-world.PNG)

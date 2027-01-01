@@ -4,6 +4,7 @@ title: "Lanmine 42: Testing AI Ops"
 date: 2026-10-04
 author: hermanl0
 categories: blog
+image: /img/thumbs/lanmine-42.jpg
 ---
 
 <img src="/img/lm42-stage.jpg" alt="The Lanmine 42 stage, with The Meaning of LAN panda artwork on the big screen" width="1000">

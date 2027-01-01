@@ -4,6 +4,7 @@ title: "Automated iperf3 Reports to GitHub Pages"
 date: 2024-02-12
 author: hermanl0
 categories: blog
+image: /img/thumbs/iperf3-reports.jpg
 ---
 
 I was curious about automating markdown reports using data I had gathered. Iperf3 is an excellent tool for conducting network performance tests, especially for Wi-Fi connections, which can vary based [...]

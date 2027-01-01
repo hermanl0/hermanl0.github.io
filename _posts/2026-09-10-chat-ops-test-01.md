@@ -4,6 +4,7 @@ title: "Chat-ops Test 01: Sandboxed Read-only Bot"
 date: 2026-09-10
 author: hermanl0
 categories: blog
+image: /img/thumbs/chat-ops-test-01.jpg
 ---
 
 <img src="/img/sharkbot-harmony.svg" alt="chat talks to a sandboxed bot with an on-prem LLM, which reaches read-only APIs" width="820">
