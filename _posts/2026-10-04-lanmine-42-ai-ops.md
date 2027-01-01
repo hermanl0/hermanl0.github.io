@@ -39,16 +39,6 @@ The case also holds the Linux management machine the agents ran on, which has ac
 
 ---
 
-## Before the Event: Planning
-
-<img src="/img/lm42-linknet.png" alt="OpenCode asking which side of the /30 linknet belongs to the gateway" width="400">
-
-Three days before doors opened, the agent was working on the gateway's uplink. It had the /30 linknet, but not which of the two usable addresses was ours.
-
-It suggested the usual convention, then stopped and asked, because a wrong guess would touch the WAN uplink. It also left the participant /24 as a placeholder until we had the real one.
-
----
-
 ## During the Event
 
 <img src="/img/lm42-hall-2.jpg" alt="Participants at their desks during Lanmine 42" width="1000">
