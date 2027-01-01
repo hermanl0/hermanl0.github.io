@@ -20,10 +20,10 @@ Lanmine 42 ran from 1 to 4 October 2026 in Hvalerhallen. At [Lanmine 41]({% post
 
 The agents ran in `tmux` on a management host, and I used them from a terminal app on my phone. I could type a short question from anywhere in the hall, or from bed, and get an answer based on the live network.
 
-| Tool | Used for |
-|------|----------|
-| **OpenCode** | Planning and configuration before the event |
-| **Claude Code** | Checks and troubleshooting during the event |
+| Agent | Model | Used for |
+|-------|-------|----------|
+| **OpenCode** | Local LLM delivered by Blix AI | Planning and configuration before the event |
+| **Claude Code** | Various models | Checks and troubleshooting during the event |
 
 The team's public notes are at [github.com/Lanmine/lanmine_tech](https://github.com/Lanmine/lanmine_tech).
 
