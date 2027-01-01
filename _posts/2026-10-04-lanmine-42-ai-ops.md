@@ -55,8 +55,6 @@ On Friday morning I asked for a log check of the gateway, core and edge switches
 - A spare 10G port on the gateway had come up at 01:49
 - The core had logged spanning tree disputes on the uplink to `edge04`
 
-It put the flapping port first and offered to check what was plugged into it.
-
 ### Checking the ACL
 
 <img src="/img/lm42-acl-check.png" alt="Claude Code reporting on the ACL and identifying a UniFi Controller" width="400">
@@ -70,7 +68,5 @@ The one open port it found belonged to a Raspberry Pi. I asked it to `curl` the 
 <img src="/img/lm42-dhcp-check.png" alt="DHCP check showing 221 leased addresses and 23 available" width="400">
 
 By Friday evening, `dhcp check` was a complete prompt. The answer was 221 leases, up from 212, with 23 addresses left. That is 91% of the pool.
-
-My next prompt was going to be "oh no".
 
 <img src="/img/lm42-hall-3.jpg" alt="The hall during Lanmine 42, seen from the floor" width="1000">
