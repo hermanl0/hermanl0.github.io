@@ -9,7 +9,7 @@ image: /img/thumbs/lanmine-42.jpg
 
 <img src="/img/lm42-stage.jpg" alt="The Lanmine 42 stage, with The Meaning of LAN panda artwork on the big screen" width="1000">
 
-Lanmine 42 ran from 1 to 4 October 2026 in Hvalerhallen. At [Lanmine 41]({% post_url 2026-02-26-lanmine-41-10g-party %}) the lesson was to keep the network simple. This time I kept that idea and tested something new on top of it: using AI agents to help plan and operate the network.
+Lanmine 42 ran from 1 to 4 October 2026 in Hvalerhallen. At [Lanmine 41]({% post_url 2026-02-26-lanmine-41-10g-party %}) the lesson was to keep the network simple. This time we kept that idea and tested something new on top of it: using AI agents to help plan and operate the network.
 
 <img src="/img/lm42-hall-1.jpg" alt="The Lanmine 42 hall at night, lit by green and red LED strips" width="1000">
 
@@ -19,16 +19,16 @@ Lanmine 42 ran from 1 to 4 October 2026 in Hvalerhallen. At [Lanmine 41]({% post
 
 <img src="/img/lm42-gear.jpg" alt="A stack of Cisco switches, a flight case and optics before the event" width="1000">
 
-The agents ran in `tmux` on a management host, and I used them from a terminal app on my phone. I could type a short question from anywhere in the hall, or from bed, and get an answer based on the live network.
+The agents ran in `tmux` on a management host, and we used them from a terminal app on a phone. We could type a short question from anywhere in the hall, or from bed, and get an answer based on the live network.
 
 | Agent | Models |
 |-------|--------|
 | **OpenCode** | Local LLMs delivered by Blix AI, such as Qwen and Kimi |
 | **Claude Code** | Various models |
 
-I used both before and during the event, for planning, checks and troubleshooting.
+We used both before and during the event, for planning, checks and troubleshooting.
 
-The team's public notes are at [github.com/Lanmine/lanmine_tech](https://github.com/Lanmine/lanmine_tech).
+Our public notes are at [github.com/Lanmine/lanmine_tech](https://github.com/Lanmine/lanmine_tech).
 
 ### Network
 
@@ -66,7 +66,7 @@ Participants had their own VLAN with public addresses, separate from the VLANs f
 
 Out-of-band management was on the list of future plans after Lanmine 41. This time it was in place, and doubled: an Opengear and a Cisco ISR, each with its own 4G/LTE connection. That meant two ways in to the equipment that did not depend on the event network itself.
 
-The case also holds the Linux management machine the agents ran on, which has access to the LAN networks. With out-of-band access to the case, I could still reach the agents if the event network went down.
+The case also holds the Linux management machine the agents ran on, which has access to the LAN networks. With out-of-band access to the case, we could still reach the agents if the event network went down.
 
 ---
 
@@ -78,7 +78,7 @@ The case also holds the Linux management machine the agents ran on, which has ac
 
 <img src="/img/lm42-log-check.png" alt="Claude Code summarising overnight problems on the gateway, core and edge switches" width="400">
 
-On Friday morning I asked for a log check of the gateway, core and edge switches. Thirty seconds later I had a summary:
+On Friday morning we asked for a log check of the gateway, core and edge switches. Thirty seconds later we had a summary:
 
 - A port on `edge04` was flapping
 - The clock on `edge04` was stuck in January, probably because it had never synced to NTP
@@ -92,7 +92,7 @@ On Friday morning I asked for a log check of the gateway, core and edge switches
 
 Participants get public addresses, so the access list on the gateway matters. The agent reported that the nine ports we blocked were catching thousands of probes from the internet.
 
-The one open port it found belonged to a Raspberry Pi. I asked it to `curl` the Pi, and it identified a UniFi Controller from the certificate and the redirect to `/manage`. That was a known device, used to manage the access points.
+The one open port it found belonged to a Raspberry Pi. We asked it to `curl` the Pi, and it identified a UniFi Controller from the certificate and the redirect to `/manage`. That was a known device, used to manage the access points.
 
 ### Running out of addresses
 
