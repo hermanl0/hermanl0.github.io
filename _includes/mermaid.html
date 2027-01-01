@@ -1,0 +1,21 @@
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+  // Redraws the diagrams when the header toggle changes data-theme on <html>.
+  const root = document.documentElement;
+  const diagrams = [...document.querySelectorAll('.mermaid')].map((el) => ({ el, source: el.textContent }));
+
+  async function draw() {
+    const light = root.getAttribute('data-theme') === 'light';
+    mermaid.initialize({ startOnLoad: false, theme: light ? 'default' : 'dark' });
+    for (const { el, source } of diagrams) {
+      el.removeAttribute('data-processed');
+      el.textContent = source;
+    }
+    await mermaid.run({ nodes: diagrams.map((d) => d.el) });
+  }
+
+  let drawing = draw();
+  new MutationObserver(() => { drawing = drawing.then(draw, draw); })
+    .observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+</script>

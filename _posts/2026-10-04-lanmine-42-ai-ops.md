@@ -29,6 +29,36 @@ I used both before and during the event, for planning, checks and troubleshootin
 
 The team's public notes are at [github.com/Lanmine/lanmine_tech](https://github.com/Lanmine/lanmine_tech).
 
+### Network
+
+<div class="mermaid">
+flowchart TB
+  isp["ISP (Blix)"]
+  gw1["gw1: Catalyst 9300"]
+  gw2["gw2: Catalyst 9300 (standby)"]
+  core1["core1: Nexus"]
+  core2["core2: Nexus"]
+  edge["Edge: Catalyst 2960X"]
+  users["Participants"]
+  isp ---|10G| gw1
+  gw1 -.-|HSRP| gw2
+  gw1 --- core1
+  gw1 --- core2
+  core1 ---|10G| edge
+  core2 ---|10G| edge
+  edge ---|1G| users
+</div>
+
+Dual core switches were another goal after Lanmine 41, and this time we had two. Most of the edge switches had a 10G uplink to each of them. The first gateway held the connection to the ISP, with a second one as warm standby.
+
+| Layer | Hardware | Role |
+|-------|----------|------|
+| **Gateway** | 2x Catalyst 9300 | Routing, DHCP and access lists |
+| **Core** | 2x Nexus | Connects the gateways and edge switches |
+| **Edge** | Catalyst 2960X | 1G ports for participants |
+
+Participants had their own VLAN with public addresses, separate from the VLANs for switch management and servers. The configuration is kept in git at [github.com/LANmine/lanmine_infra](https://github.com/LANmine/lanmine_infra/tree/main/network), where changes go through a pull request and are applied with Ansible.
+
 ### Double out-of-band
 
 <img src="/img/lm42-tech-desk.jpg" alt="Opengear console server and Cisco ISR with 4G/LTE antennas on top of a flight case" width="1000">
@@ -70,3 +100,5 @@ The one open port it found belonged to a Raspberry Pi. I asked it to `curl` the 
 By Friday evening, `dhcp check` was a complete prompt. The answer was 221 leases, up from 212, with 23 addresses left. That is 91% of the pool.
 
 <img src="/img/lm42-hall-3.jpg" alt="The hall during Lanmine 42, seen from the floor" width="1000">
+
+{% include mermaid.html %}
