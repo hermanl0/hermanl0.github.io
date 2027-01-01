@@ -35,10 +35,6 @@ Three days before doors opened, the agent was working on the gateway's uplink. I
 
 It suggested the usual convention, then stopped and asked, because a wrong guess would touch the WAN uplink. It also left the participant /24 as a placeholder until we had the real one.
 
-The day after, a speed test from the tech room showed about 1 Gbit/s in both directions, with 3.41 ms ping:
-
-<img src="/img/lm42-speedtest.jpg" alt="Speed test showing 1023.70 Mbit/s down and 1014.19 Mbit/s up" width="500">
-
 ---
 
 ## During the Event
@@ -74,19 +70,3 @@ The one open port it found belonged to a Raspberry Pi. I asked it to `curl` the 
 By Friday evening, `dhcp check` was a complete prompt. The answer was 221 leases, up from 212, with 23 addresses left. That is 91% of the pool.
 
 My next prompt was going to be "oh no".
-
----
-
-## What to Watch Out For
-
-**Causes need checking.** The overnight summary said the spanning tree disputes were "directly caused" by the flapping port. But the disputes were logged on 30 September, and the clock on `edge04` was wrong, so its log timestamps could not be lined up with the core. The explanation is plausible, but the summary stated it as fact.
-
-**Permissions are a trade-off.** Claude Code ran with permission prompts bypassed, so it did not ask before running commands. That is convenient on a phone, but it puts all the trust in the agent and the access it has been given. My [chat-ops bot]({% post_url 2026-09-10-chat-ops-test-01 %}) takes the opposite approach, with a sandbox and read-only access.
-
-**Context fills up.** The session showed 96% context used on Friday morning and 100% an hour later. An event that lasts several days needs shorter sessions, with the important notes kept in files.
-
----
-
-## Summary
-
-The agents were most useful for small questions that normally mean logging in to several devices: what happened overnight, what is this host, how many addresses are left. They were quick at collecting and summarising. Deciding what was true, and what to do about it, was still our job.
