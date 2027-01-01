@@ -20,14 +20,18 @@ Lanmine 42 ran from 1 to 4 October 2026 in Hvalerhallen. At [Lanmine 41]({% post
 
 The agents ran in `tmux` on a management host, and I used them from a terminal app on my phone. I could type a short question from anywhere in the hall, or from bed, and get an answer based on the live network.
 
-<img src="/img/lm42-tech-desk.jpg" alt="The tech desk, with a monitor and network equipment on a flight case" width="1000">
-
 | Tool | Used for |
 |------|----------|
 | **OpenCode** | Planning and configuration before the event |
 | **Claude Code** | Checks and troubleshooting during the event |
 
 The team's public notes are at [github.com/Lanmine/lanmine_tech](https://github.com/Lanmine/lanmine_tech).
+
+### Double out-of-band
+
+<img src="/img/lm42-tech-desk.jpg" alt="Opengear console server and Cisco ISR with 4G/LTE antennas on top of a flight case" width="1000">
+
+Out-of-band management was on the list of future plans after Lanmine 41. This time it was in place, and doubled: an Opengear and a Cisco ISR with 4G/LTE. That meant two ways in to the equipment that did not depend on the event network itself.
 
 ---
 
