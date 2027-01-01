@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Lanmine 42: Testing AI Ops"
-date: 2027-01-01
+date: 2026-10-04
 author: hermanl0
 categories: blog
 ---
