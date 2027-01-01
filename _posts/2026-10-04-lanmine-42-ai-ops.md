@@ -20,10 +20,12 @@ Lanmine 42 ran from 1 to 4 October 2026 in Hvalerhallen. At [Lanmine 41]({% post
 
 The agents ran in `tmux` on a management host, and I used them from a terminal app on my phone. I could type a short question from anywhere in the hall, or from bed, and get an answer based on the live network.
 
-| Agent | Model | Used for |
-|-------|-------|----------|
-| **OpenCode** | Local LLM delivered by Blix AI | Planning and configuration before the event |
-| **Claude Code** | Various models | Checks and troubleshooting during the event |
+| Agent | Models |
+|-------|--------|
+| **OpenCode** | Local LLMs delivered by Blix AI, such as Qwen and Kimi |
+| **Claude Code** | Various models |
+
+I used both before and during the event, for planning, checks and troubleshooting.
 
 The team's public notes are at [github.com/Lanmine/lanmine_tech](https://github.com/Lanmine/lanmine_tech).
 
@@ -31,7 +33,7 @@ The team's public notes are at [github.com/Lanmine/lanmine_tech](https://github.
 
 <img src="/img/lm42-tech-desk.jpg" alt="Opengear console server and Cisco ISR with 4G/LTE antennas on top of a flight case" width="1000">
 
-Out-of-band management was on the list of future plans after Lanmine 41. This time it was in place, and doubled: an Opengear and a Cisco ISR with 4G/LTE. That meant two ways in to the equipment that did not depend on the event network itself.
+Out-of-band management was on the list of future plans after Lanmine 41. This time it was in place, and doubled: an Opengear and a Cisco ISR, each with its own 4G/LTE connection. That meant two ways in to the equipment that did not depend on the event network itself.
 
 The case also holds the Linux management machine the agents ran on, which has access to the LAN networks. With out-of-band access to the case, I could still reach the agents if the event network went down.
 
