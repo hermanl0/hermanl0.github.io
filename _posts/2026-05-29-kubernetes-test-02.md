@@ -4,6 +4,7 @@ title: "Kubernetes Test 02: AKS, Gateway API, and Full Observability"
 date: 2026-05-29
 author: hermanl0
 categories: blog
+image: /img/thumbs/kubernetes-test-02.jpg
 ---
 
 <img src="/img/doom-dashboard.png" alt="Doom Dashboard" width="1000">

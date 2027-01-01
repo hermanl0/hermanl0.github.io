@@ -4,6 +4,7 @@ title: "Lanmine 41: 10G Party"
 date: 2026-02-26
 author: hermanl0
 categories: blog
+image: /img/thumbs/lanmine-41.jpg
 ---
 
 <img src="/img/cybrpanda-171225.png" alt="Description" width="500">

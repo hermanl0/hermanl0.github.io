@@ -38,7 +38,12 @@ layout: base
         {%- endif -%}
       {%- endunless -%}
 
-      <li>
+      <li{% if post.image %} class="has-image"{% endif %}>
+        {%- if post.image -%}
+        <a class="post-thumb" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+          <img src="{{ post.image | relative_url }}" alt="" width="960" height="540" loading="lazy">
+        </a>
+        {%- endif -%}
         <span class="post-date">{{ post.date | date: "%d %b" }}</span>
         <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
         {%- if site.minima.show_excerpts and summary != "" -%}

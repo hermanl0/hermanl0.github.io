@@ -236,9 +236,45 @@ time, .post-meta, table td, table th {
   color: var(--muted);
 }
 
+.post-list .post-thumb {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--minima-border-color-01);
+  border-radius: 6px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover img { transform: scale(1.03); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-list .post-thumb img { transition: none; }
+  .post-list .post-thumb:hover img { transform: none; }
+}
+
+@media screen and (min-width: 641px) {
+  .post-list > .has-image {
+    grid-template-columns: 4.5rem 1fr 12rem;
+    grid-template-rows: auto 1fr;
+    margin-bottom: 2rem;
+
+    .post-date    { grid-area: 1 / 1; }
+    .post-link    { grid-area: 1 / 2; }
+    .post-summary { grid-area: 2 / 2; align-self: start; }
+    .post-thumb   { grid-area: 1 / 3 / span 2; align-self: start; }
+  }
+}
+
 @media screen and (max-width: 640px) {
   .post-list > li { grid-template-columns: 1fr; gap: 0.1rem; }
   .post-list .post-summary { grid-column: 1; }
+  .post-list > .has-image { margin-bottom: 2.4rem; }
+  .post-list .post-thumb { margin-bottom: 0.6rem; }
 }
 
 /* ---------------------------------------------------------- post page -- */
